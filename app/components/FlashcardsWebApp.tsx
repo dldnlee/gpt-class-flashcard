@@ -44,493 +44,383 @@ const DEFAULT_DECK: Deck = {
   name: "AI Exam Flashcards (Ch2–10)",
   version: 1,
   cards: [
-    // Foundations
-    {
-      id: "onehot-bad",
-      q: "Why is one-hot encoding bad?",
-      a: "High dimensional, sparse, no semantic similarity, inefficient compute/memory.",
-      tags: ["foundations", "embedding"],
-    },
-    {
-      id: "embedding-goal",
-      q: "What problem do word embeddings solve?",
-      a: "They represent words as dense vectors that capture semantic meaning and similarity.",
-      tags: ["embedding"],
-    },
-    {
-      id: "distributional-hypothesis",
-      q: "Distributional hypothesis?",
-      a: "Words that occur in similar contexts tend to have similar meanings.",
-      tags: ["embedding"],
-    },
-
-    // Word2Vec
-    {
-      id: "cbow-vs-skipgram",
-      q: "CBOW vs Skip-gram?",
-      a: "CBOW: context → target (fast, good for frequent words). Skip-gram: target → context (better for rare words).",
-      tags: ["word2vec", "embedding"],
-    },
-    {
-      id: "negative-sampling-why",
-      q: "Why negative sampling?",
-      a: "Avoid full softmax over the vocabulary by training against a few negative examples → faster training.",
-      tags: ["word2vec"],
-    },
-
-    // Sequential models
-    {
-      id: "rnn-equation",
-      q: "Core RNN equation?",
-      a: "h_t = f(Wx_t + Uh_{t-1}) (optionally plus bias).",
-      tags: ["rnn"],
-    },
-    {
-      id: "rnn-weakness",
-      q: "Main RNN weakness?",
-      a: "Vanishing gradients; struggles with long-term dependencies.",
-      tags: ["rnn"],
-    },
-    {
-      id: "lstm-fix",
-      q: "How does LSTM fix RNN?",
-      a: "Gates (forget/input/output) control memory flow, improving long-term dependency learning.",
-      tags: ["lstm"],
-    },
-
-    // Seq2Seq
-    {
-      id: "seq2seq-def",
-      q: "What is Seq2Seq?",
-      a: "Encoder processes input sequence; decoder generates output sequence (often for translation).",
-      tags: ["seq2seq"],
-    },
-    {
-      id: "seq2seq-bottleneck",
-      q: "Main limitation of vanilla Seq2Seq?",
-      a: "Fixed-length context bottleneck (single vector must encode entire source).",
-      tags: ["seq2seq"],
-    },
-
-    // Attention
-    {
-      id: "attention-solves",
-      q: "What problem does attention solve?",
-      a: "Lets the model focus on relevant tokens dynamically; removes fixed-vector bottleneck and improves alignment.",
-      tags: ["attention"],
-    },
-
-    // Transformer
-    {
-      id: "transformer-core-idea",
-      q: "Core idea of Transformer?",
-      a: "Only attention (no recurrence); enables parallel training and strong long-range dependency modeling.",
-      tags: ["transformer"],
-    },
-    {
-      id: "self-attn-formula",
-      q: "Self-attention formula?",
-      a: "Attention(Q,K,V)=softmax((QK^T)/sqrt(d_k))V",
-      tags: ["transformer", "formula"],
-    },
-    {
-      id: "scale-sqrt-dk",
-      q: "Why divide by sqrt(d_k) in attention?",
-      a: "To prevent softmax saturation and stabilize gradients.",
-      tags: ["transformer"],
-    },
-    {
-      id: "positional-encoding-why",
-      q: "Why positional encoding is needed?",
-      a: "Transformer doesn’t process tokens sequentially, so position info must be injected explicitly.",
-      tags: ["transformer"],
-    },
-    {
-      id: "rnn-vs-transformer",
-      q: "Main advantage of Transformer over RNN?",
-      a: "Parallelization + better long-range dependencies (no recurrence bottleneck).",
-      tags: ["transformer", "compare"],
-    },
-
-    // GPT
-    {
-      id: "gpt-arch",
-      q: "GPT architecture type?",
-      a: "Decoder-only Transformer with masked self-attention.",
-      tags: ["gpt"],
-    },
-    {
-      id: "gpt-objective",
-      q: "GPT objective?",
-      a: "Autoregressive next-token prediction: P(w_t | w_{<t}).",
-      tags: ["gpt"],
-    },
-    {
-      id: "gpt-masking",
-      q: "Why masked self-attention in GPT?",
-      a: "To prevent attending to future tokens during generation.",
-      tags: ["gpt"],
-    },
-    {
-      id: "gpt-strength",
-      q: "GPT strength?",
-      a: "Text generation.",
-      tags: ["gpt"],
-    },
-    {
-      id: "gpt-weakness",
-      q: "GPT weakness?",
-      a: "No bidirectional context (left-to-right only).",
-      tags: ["gpt"],
-    },
-
-    // BERT
-    {
-      id: "bert-arch",
-      q: "BERT architecture type?",
-      a: "Encoder-only Transformer.",
-      tags: ["bert"],
-    },
-    {
-      id: "bert-why-bidir",
-      q: "Why is BERT bidirectional?",
-      a: "It uses full left and right context during pre-training (via masking).",
-      tags: ["bert"],
-    },
-    {
-      id: "bert-pretrain",
-      q: "BERT pretraining tasks?",
-      a: "Masked Language Modeling (MLM) + Next Sentence Prediction (NSP).",
-      tags: ["bert"],
-    },
-    {
-      id: "mlm-rate",
-      q: "MLM masking ratio and strategy?",
-      a: "Mask 15% tokens; for those: 80% [MASK], 10% random token, 10% unchanged.",
-      tags: ["bert"],
-    },
-    {
-      id: "cls-purpose",
-      q: "Purpose of [CLS] token?",
-      a: "Sentence-level representation for classification (e.g., NSP or downstream tasks).",
-      tags: ["bert"],
-    },
-    {
-      id: "bert-strength",
-      q: "BERT strength?",
-      a: "Understanding tasks (classification, NLI, QA, token labeling).",
-      tags: ["bert"],
-    },
-    {
-      id: "bert-weakness",
-      q: "BERT weakness?",
-      a: "Not a natural generative model (not designed for left-to-right generation).",
-      tags: ["bert"],
-    },
-
-    // GPT-3 / LLMs
-    {
-      id: "gpt3-shift",
-      q: "Paradigm shift introduced by GPT-3?",
-      a: "From per-task fine-tuning to prompting / in-context learning.",
-      tags: ["gpt3", "llm"],
-    },
-    {
-      id: "icl-definition",
-      q: "What is in-context learning?",
-      a: "Model performs a task by conditioning on instructions/demonstrations in the prompt at inference time; no weight updates.",
-      tags: ["gpt3", "llm"],
-    },
-    {
-      id: "weights-frozen",
-      q: "During prompting, are GPT-3 weights updated?",
-      a: "No. Weights are frozen; the prompt is the adaptation mechanism.",
-      tags: ["gpt3", "llm"],
-    },
-    {
-      id: "scaling-laws",
-      q: "What do scaling laws suggest?",
-      a: "Performance improves smoothly with model size, dataset size, and compute; bigger models tend to be more sample-efficient.",
-      tags: ["gpt3", "llm"],
-    },
-    {
-      id: "gpt3-limits",
-      q: "Key limitations of GPT-3 / LLMs?",
-      a: "Hallucinations, weak reasoning in some areas, expensive training, limited interpretability.",
-      tags: ["gpt3", "llm"],
-    },
-
-    // Comparisons
-    {
-      id: "gpt-vs-bert-1line",
-      q: "GPT vs BERT (one line)?",
-      a: "GPT: decoder-only autoregressive generation; BERT: encoder-only bidirectional understanding.",
-      tags: ["compare"],
-    },
-    {
-      id: "finetune-vs-prompt",
-      q: "Fine-tuning vs prompting?",
-      a: "Fine-tuning updates weights per task; prompting uses instructions/examples in context with frozen weights.",
-      tags: ["compare"],
-    },
-
-    {
-      id: "attention-definition",
-      q: "What is the core idea of attention?",
-      a: "Attention allows a model to dynamically focus on the most relevant parts of the input when producing an output.",
-      tags: ["attention", "transformer"],
-    },
-    {
-      id: "attention-fixed-bottleneck",
-      q: "What major limitation does attention remove in Seq2Seq models?",
-      a: "The fixed-length context vector bottleneck in vanilla encoder–decoder architectures.",
-      tags: ["attention", "seq2seq"],
-    },
-    {
-      id: "transformer-no-recurrence",
-      q: "What architectural component does the Transformer completely remove?",
-      a: "Recurrence; the Transformer relies entirely on attention mechanisms.",
-      tags: ["transformer"],
-    },
-    {
-      id: "transformer-parallelism",
-      q: "Why can Transformers be trained faster than RNNs?",
-      a: "They process all tokens in parallel instead of sequentially.",
-      tags: ["transformer"],
-    },
-    {
-      id: "multi-head-attention-why",
-      q: "Why use multi-head attention instead of a single attention head?",
-      a: "Different heads capture different types of relationships and dependencies simultaneously.",
-      tags: ["transformer", "attention"],
-    },
-    {
-      id: "positional-encoding-role",
-      q: "What information does positional encoding provide?",
-      a: "The relative or absolute position of tokens in the input sequence.",
-      tags: ["transformer"],
-    },
-    {
-      id: "masked-self-attention",
-      q: "What is masked self-attention used for?",
-      a: "To prevent a model from accessing future tokens during autoregressive decoding.",
-      tags: ["gpt", "transformer"],
-    },
-    {
-      id: "gpt-autoregressive",
-      q: "What does autoregressive mean in language modeling?",
-      a: "Each token is predicted using only previously generated tokens.",
-      tags: ["gpt"],
-    },
-    {
-      id: "bert-bidirectional-benefit",
-      q: "Why is bidirectional context important for language understanding?",
-      a: "A word’s meaning often depends on both its left and right context.",
-      tags: ["bert"],
-    },
-    {
-      id: "mlm-why-needed",
-      q: "Why does BERT use masked language modeling instead of left-to-right LM?",
-      a: "Left-to-right modeling would break bidirectional context learning.",
-      tags: ["bert"],
-    },
-    {
-      id: "nsp-purpose",
-      q: "What is the purpose of Next Sentence Prediction (NSP) in BERT?",
-      a: "To help the model understand sentence-to-sentence relationships.",
-      tags: ["bert"],
-    },
-    {
-      id: "bert-finetuning-advantage",
-      q: "Why is BERT fine-tuning efficient for downstream tasks?",
-      a: "Only a small task-specific layer is added while the full model is reused.",
-      tags: ["bert"],
-    },
-    {
-      id: "gpt3-why-no-finetuning",
-      q: "Why does GPT-3 reduce the need for task-specific fine-tuning?",
-      a: "It can learn tasks directly from natural language prompts via in-context learning.",
-      tags: ["gpt3", "llm"],
-    },
-    {
-      id: "in-context-vs-finetune",
-      q: "Key difference between in-context learning and fine-tuning?",
-      a: "In-context learning adapts via prompts at inference time; fine-tuning updates model weights.",
-      tags: ["gpt3", "llm", "compare"],
-    },
-    {
-      id: "few-shot-better",
-      q: "Why does few-shot prompting usually outperform zero-shot prompting?",
-      a: "Examples help the model infer the task pattern more accurately.",
-      tags: ["gpt3", "llm"],
-    },
-    {
-      id: "llm-emergent-abilities",
-      q: "What are emergent abilities in large language models?",
-      a: "Capabilities that appear only when models reach sufficient scale, not present in smaller models.",
-      tags: ["gpt3", "llm"],
-    },
-    {
-      id: "llm-main-risk",
-      q: "What is a major practical risk of large language models?",
-      a: "Hallucinating confident but incorrect information.",
-      tags: ["llm"],
-    },
-    {
-      id: "bert-vs-gpt-exam",
-      q: "Which model is better for text generation: BERT or GPT?",
-      a: "GPT, because it is autoregressive and decoder-based.",
-      tags: ["compare", "bert", "gpt"],
-    },
-    {
-      id: "bert-vs-gpt-understanding",
-      q: "Which model is better for language understanding tasks?",
-      a: "BERT, due to its bidirectional encoder architecture.",
-      tags: ["compare", "bert", "gpt"],
-    },
-    // RNN / LSTM deeper
-    {
-      id: "vanishing-gradient-why",
-      q: "Why do RNNs suffer from vanishing gradients?",
-      a: "Repeated multiplication of gradients through time causes them to shrink exponentially.",
-      tags: ["rnn"],
-    },
-    {
-      id: "lstm-forget-gate",
-      q: "What is the role of the forget gate in LSTM?",
-      a: "It decides which information from the previous cell state should be discarded.",
-      tags: ["lstm"],
-    },
-
-    // Seq2Seq / Decoding
-    {
-      id: "teacher-forcing",
-      q: "What is teacher forcing in Seq2Seq training?",
-      a: "Using the ground-truth previous token as decoder input during training.",
-      tags: ["seq2seq"],
-    },
-    {
-      id: "beam-search",
-      q: "Why is beam search better than greedy decoding?",
-      a: "It keeps multiple candidate sequences, reducing the risk of locally optimal but globally poor outputs.",
-      tags: ["seq2seq"],
-    },
-
-    // Attention mechanics
-    {
-      id: "attention-alignment",
-      q: "What does attention alignment refer to?",
-      a: "The correspondence between input tokens and output tokens learned via attention weights.",
-      tags: ["attention"],
-    },
-    {
-      id: "global-vs-local-attention",
-      q: "Global vs local attention?",
-      a: "Global attends to all encoder states; local attends to a window for efficiency.",
-      tags: ["attention"],
-    },
-
-    // Transformer internals
-    {
-      id: "encoder-decoder-attention",
-      q: "What is encoder–decoder attention used for?",
-      a: "Allows the decoder to attend to encoder outputs during generation.",
-      tags: ["transformer"],
-    },
-    {
-      id: "ffn-positionwise",
-      q: "What is a position-wise feed-forward network?",
-      a: "A fully connected network applied independently to each token position.",
-      tags: ["transformer"],
-    },
-    {
-      id: "layernorm-why",
-      q: "Why is layer normalization used in Transformers?",
-      a: "To stabilize training and improve gradient flow.",
-      tags: ["transformer"],
-    },
-
-    // GPT specifics
-    {
-      id: "gpt-pretraining-data",
-      q: "What kind of data is GPT typically pre-trained on?",
-      a: "Large-scale unlabeled text corpora such as books, web text, and articles.",
-      tags: ["gpt"],
-    },
-    {
-      id: "gpt-context-window",
-      q: "What limits GPT's context window?",
-      a: "The fixed maximum sequence length defined during training.",
-      tags: ["gpt"],
-    },
-
-    // BERT specifics
-    {
-      id: "segment-embeddings",
-      q: "What are segment embeddings in BERT used for?",
-      a: "To distinguish between sentence A and sentence B in sentence-pair tasks.",
-      tags: ["bert"],
-    },
-    {
-      id: "bert-not-autoregressive",
-      q: "Why is BERT not autoregressive?",
-      a: "It predicts masked tokens using full context rather than predicting next tokens sequentially.",
-      tags: ["bert"],
-    },
-
-    // GPT-3 / LLM reasoning
-    {
-      id: "prompt-sensitivity",
-      q: "Why are LLMs sensitive to prompt wording?",
-      a: "The prompt determines the context pattern the model uses for in-context learning.",
-      tags: ["llm"],
-    },
-    {
-      id: "zero-shot-definition",
-      q: "What is zero-shot learning in LLMs?",
-      a: "Performing a task using only instructions, with no examples provided.",
-      tags: ["llm"],
-    },
-    {
-      id: "few-shot-definition",
-      q: "What is few-shot learning in LLMs?",
-      a: "Performing a task using a small number of examples in the prompt.",
-      tags: ["llm"],
-    },
-
-    // Scaling / limits
-    {
-      id: "compute-bottleneck",
-      q: "What is a major bottleneck in training large language models?",
-      a: "Compute cost and memory requirements scale rapidly with model size.",
-      tags: ["llm"],
-    },
-    {
-      id: "llm-not-grounded",
-      q: "Why are LLMs said to lack grounding?",
-      a: "They learn from text alone without direct interaction with the physical world.",
-      tags: ["llm"],
-    },
-
-    // Big-picture exam cards
-    {
-      id: "attention-why-important",
-      q: "Why is attention considered a breakthrough in NLP?",
-      a: "It enables models to handle long sequences and learn alignments efficiently.",
-      tags: ["attention"],
-    },
-    {
-      id: "transformer-why-dominant",
-      q: "Why do Transformers dominate modern NLP?",
-      a: "They scale well, train efficiently, and model long-range dependencies effectively.",
-      tags: ["transformer"],
-    },
-  ],
+  {
+    "id": "assign-basic",
+    "q": "R에서 값을 변수에 저장할 때 사용하는 대표적인 대입 연산자는 무엇인가?",
+    "a": "<- 연산자가 가장 표준적으로 사용되며, = 과 -> 도 사용할 수 있다.",
+    "tags": ["r-basics", "assignment"]
+  },
+  {
+    "id": "data-type-check",
+    "q": "객체의 데이터 타입이 숫자형인지 확인하는 함수는 무엇인가?",
+    "a": "is.numeric() 함수를 사용한다.",
+    "tags": ["data-type"]
+  },
+  {
+    "id": "integer-check",
+    "q": "객체가 정수형인지 확인하는 함수는 무엇인가?",
+    "a": "is.integer() 함수를 사용한다.",
+    "tags": ["data-type"]
+  },
+  {
+    "id": "character-check",
+    "q": "객체가 문자형인지 확인하는 함수는 무엇인가?",
+    "a": "is.character() 함수를 사용한다.",
+    "tags": ["data-type"]
+  },
+  {
+    "id": "na-check",
+    "q": "값이 결측치(NA)인지 확인하는 함수는 무엇인가?",
+    "a": "is.na() 함수를 사용한다.",
+    "tags": ["missing-value"]
+  },
+  {
+    "id": "vector-definition",
+    "q": "R에서 벡터(vector)란 무엇인가?",
+    "a": "같은 데이터 타입의 여러 값을 하나의 객체로 저장하는 자료 구조이다.",
+    "tags": ["vector"]
+  },
+  {
+    "id": "c-function",
+    "q": "여러 값을 하나의 벡터로 결합할 때 사용하는 함수는 무엇인가?",
+    "a": "c() 함수이다.",
+    "tags": ["vector"]
+  },
+  {
+    "id": "seq-function",
+    "q": "연속적인 숫자 벡터를 생성할 때 사용하는 함수는 무엇인가?",
+    "a": "seq() 함수이다.",
+    "tags": ["vector"]
+  },
+  {
+    "id": "rep-function",
+    "q": "벡터의 값을 반복하여 생성할 때 사용하는 함수는 무엇인가?",
+    "a": "rep() 함수이다.",
+    "tags": ["vector"]
+  },
+  {
+    "id": "vector-length",
+    "q": "벡터의 길이를 확인하는 함수는 무엇인가?",
+    "a": "length() 함수이다.",
+    "tags": ["vector"]
+  },
+  {
+    "id": "vector-indexing",
+    "q": "벡터에서 특정 위치의 요소를 선택하는 방법은 무엇인가?",
+    "a": "대괄호 []를 사용하여 인덱싱한다.",
+    "tags": ["vector"]
+  },
+  {
+    "id": "logical-indexing",
+    "q": "논리 벡터(TRUE/FALSE)를 이용한 인덱싱의 장점은 무엇인가?",
+    "a": "조건에 맞는 요소만 직관적으로 선택할 수 있다.",
+    "tags": ["vector"]
+  },
+  {
+    "id": "vector-arithmetic",
+    "q": "R에서 벡터 연산의 특징은 무엇인가?",
+    "a": "요소별 연산이 자동으로 수행된다.",
+    "tags": ["vector"]
+  },
+  {
+    "id": "any-function",
+    "q": "벡터 내에서 하나라도 조건을 만족하는지 확인하는 함수는 무엇인가?",
+    "a": "any() 함수이다.",
+    "tags": ["logical"]
+  },
+  {
+    "id": "all-function",
+    "q": "벡터 내의 모든 값이 조건을 만족하는지 확인하는 함수는 무엇인가?",
+    "a": "all() 함수이다.",
+    "tags": ["logical"]
+  },
+  {
+    "id": "head-function",
+    "q": "데이터의 앞부분 일부를 확인할 때 사용하는 함수는 무엇인가?",
+    "a": "head() 함수이다.",
+    "tags": ["data-inspection"]
+  },
+  {
+    "id": "tail-function",
+    "q": "데이터의 마지막 부분 일부를 확인할 때 사용하는 함수는 무엇인가?",
+    "a": "tail() 함수이다.",
+    "tags": ["data-inspection"]
+  },
+  {
+    "id": "union-function",
+    "q": "두 벡터의 합집합을 구하는 함수는 무엇인가?",
+    "a": "union() 함수이다.",
+    "tags": ["set"]
+  },
+  {
+    "id": "intersect-function",
+    "q": "두 벡터의 교집합을 구하는 함수는 무엇인가?",
+    "a": "intersect() 함수이다.",
+    "tags": ["set"]
+  },
+  {
+    "id": "setdiff-function",
+    "q": "한 벡터에만 존재하는 요소를 구하는 함수는 무엇인가?",
+    "a": "setdiff() 함수이다.",
+    "tags": ["set"]
+  },
+  {
+    "id": "matrix-definition",
+    "q": "R에서 행렬(matrix)이란 무엇인가?",
+    "a": "같은 데이터 타입으로 이루어진 2차원 배열이다.",
+    "tags": ["matrix"]
+  },
+  {
+    "id": "matrix-function",
+    "q": "행렬을 생성할 때 사용하는 기본 함수는 무엇인가?",
+    "a": "matrix() 함수이다.",
+    "tags": ["matrix"]
+  },
+  {
+    "id": "cbind-function",
+    "q": "열 단위로 데이터를 결합하는 함수는 무엇인가?",
+    "a": "cbind() 함수이다.",
+    "tags": ["matrix"]
+  },
+  {
+    "id": "rbind-function",
+    "q": "행 단위로 데이터를 결합하는 함수는 무엇인가?",
+    "a": "rbind() 함수이다.",
+    "tags": ["matrix"]
+  },
+  {
+    "id": "transpose-function",
+    "q": "행렬의 행과 열을 바꾸는 함수는 무엇인가?",
+    "a": "t() 함수이다.",
+    "tags": ["matrix"]
+  },
+  {
+    "id": "determinant",
+    "q": "행렬의 행렬식을 계산하는 함수는 무엇인가?",
+    "a": "det() 함수이다.",
+    "tags": ["matrix"]
+  },
+  {
+    "id": "inverse-matrix",
+    "q": "행렬의 역행렬을 구하는 함수는 무엇인가?",
+    "a": "solve() 함수이다.",
+    "tags": ["matrix"]
+  },
+  {
+    "id": "apply-function",
+    "q": "행렬의 행 또는 열 단위로 함수를 적용하는 함수는 무엇인가?",
+    "a": "apply() 함수이다.",
+    "tags": ["apply"]
+  },
+  {
+    "id": "dim-function",
+    "q": "객체의 차원 정보를 확인하는 함수는 무엇인가?",
+    "a": "dim() 함수이다.",
+    "tags": ["data-inspection"]
+  },
+  {
+    "id": "sample-function",
+    "q": "데이터에서 임의 표본을 추출할 때 사용하는 함수는 무엇인가?",
+    "a": "sample() 함수이다.",
+    "tags": ["sampling"]
+  },
+  {
+    "id": "dataframe-definition",
+    "q": "데이터 프레임(data.frame)의 특징은 무엇인가?",
+    "a": "서로 다른 데이터 타입을 열 단위로 저장할 수 있는 표 형태의 자료 구조이다.",
+    "tags": ["dataframe"]
+  },
+  {
+    "id": "dataframe-create",
+    "q": "데이터 프레임을 생성하는 기본 함수는 무엇인가?",
+    "a": "data.frame() 함수이다.",
+    "tags": ["dataframe"]
+  },
+  {
+    "id": "dollar-access",
+    "q": "데이터 프레임의 특정 열에 접근할 때 주로 사용하는 연산자는 무엇인가?",
+    "a": "$ 연산자이다.",
+    "tags": ["dataframe"]
+  },
+  {
+    "id": "subset-function",
+    "q": "조건에 맞는 데이터만 추출할 때 사용하는 함수는 무엇인가?",
+    "a": "subset() 함수이다.",
+    "tags": ["dataframe"]
+  },
+  {
+    "id": "with-function",
+    "q": "데이터 프레임 내부 변수를 직접 사용하는 함수는 무엇인가?",
+    "a": "with() 함수이다.",
+    "tags": ["dataframe"]
+  },
+  {
+    "id": "attach-detach",
+    "q": "데이터 프레임의 열 이름을 변수처럼 사용하게 하는 함수는 무엇인가?",
+    "a": "attach()이며, 해제할 때는 detach()를 사용한다.",
+    "tags": ["dataframe"]
+  },
+  {
+    "id": "na-omit",
+    "q": "결측값이 포함된 행을 제거하는 함수는 무엇인가?",
+    "a": "na.omit() 함수이다.",
+    "tags": ["missing-value"]
+  },
+  {
+    "id": "merge-function",
+    "q": "여러 데이터 프레임을 공통 열 기준으로 병합하는 함수는 무엇인가?",
+    "a": "merge() 함수이다.",
+    "tags": ["dataframe"]
+  },
+  {
+    "id": "list-definition",
+    "q": "리스트(list)의 가장 큰 특징은 무엇인가?",
+    "a": "서로 다른 데이터 타입과 길이를 가진 객체를 함께 저장할 수 있다.",
+    "tags": ["list"]
+  },
+  {
+    "id": "list-create",
+    "q": "리스트를 생성하는 함수는 무엇인가?",
+    "a": "list() 함수이다.",
+    "tags": ["list"]
+  },
+  {
+    "id": "list-access",
+    "q": "리스트 요소에 접근할 때 사용하는 연산자는 무엇인가?",
+    "a": "$ 또는 [[ ]]를 사용한다.",
+    "tags": ["list"]
+  },
+  {
+    "id": "read-table",
+    "q": "텍스트 파일을 데이터 프레임으로 읽어오는 함수는 무엇인가?",
+    "a": "read.table() 함수이다.",
+    "tags": ["io"]
+  },
+  {
+    "id": "read-csv",
+    "q": "CSV 파일을 읽어오는 대표적인 함수는 무엇인가?",
+    "a": "read.csv() 함수이다.",
+    "tags": ["io"]
+  },
+  {
+    "id": "write-table",
+    "q": "데이터 프레임을 파일로 저장하는 함수는 무엇인가?",
+    "a": "write.table() 함수이다.",
+    "tags": ["io"]
+  },
+  {
+    "id": "order-function",
+    "q": "정렬을 위한 인덱스를 반환하는 함수는 무엇인가?",
+    "a": "order() 함수이다.",
+    "tags": ["sorting"]
+  },
+  {
+    "id": "sort-vs-order",
+    "q": "sort()와 order()의 차이점은 무엇인가?",
+    "a": "sort()는 정렬된 값을 반환하고, order()는 정렬에 필요한 인덱스를 반환한다.",
+    "tags": ["sorting"]
+  },
+  {
+    "id": "unique-function",
+    "q": "중복 값을 제거할 때 사용하는 함수는 무엇인가?",
+    "a": "unique() 함수이다.",
+    "tags": ["vector"]
+  },
+  {
+    "id": "rev-function",
+    "q": "벡터의 순서를 반대로 뒤집는 함수는 무엇인가?",
+    "a": "rev() 함수이다.",
+    "tags": ["vector"]
+  },
+  {
+    "id": "mean-function",
+    "q": "평균을 계산하는 함수는 무엇인가?",
+    "a": "mean() 함수이다.",
+    "tags": ["statistics"]
+  },
+  {
+    "id": "max-function",
+    "q": "최댓값을 구하는 함수는 무엇인가?",
+    "a": "max() 함수이다.",
+    "tags": ["statistics"]
+  },
+  {
+    "id": "min-function",
+    "q": "최솟값을 구하는 함수는 무엇인가?",
+    "a": "min() 함수이다.",
+    "tags": ["statistics"]
+  },
+  {
+    "id": "summary-function",
+    "q": "데이터의 기초 통계 요약을 제공하는 함수는 무엇인가?",
+    "a": "summary() 함수이다.",
+    "tags": ["statistics"]
+  },
+  {
+    "id": "plot-function",
+    "q": "베이스 R에서 가장 기본적인 시각화 함수는 무엇인가?",
+    "a": "plot() 함수이다.",
+    "tags": ["visualization"]
+  },
+  {
+    "id": "hist-function",
+    "q": "히스토그램을 그릴 때 사용하는 함수는 무엇인가?",
+    "a": "hist() 함수이다.",
+    "tags": ["visualization"]
+  },
+  {
+    "id": "boxplot-function",
+    "q": "데이터 분포와 이상값을 확인하는 함수는 무엇인가?",
+    "a": "boxplot() 함수이다.",
+    "tags": ["visualization"]
+  },
+  {
+    "id": "barplot-function",
+    "q": "막대그래프를 그리는 함수는 무엇인가?",
+    "a": "barplot() 함수이다.",
+    "tags": ["visualization"]
+  },
+  {
+    "id": "pie-function",
+    "q": "원형 그래프를 그리는 함수는 무엇인가?",
+    "a": "pie() 함수이다.",
+    "tags": ["visualization"]
+  },
+  {
+    "id": "ggplot-definition",
+    "q": "ggplot2 패키지의 핵심 개념은 무엇인가?",
+    "a": "데이터와 시각적 요소를 계층적으로 조합하는 문법(grammar of graphics)이다.",
+    "tags": ["ggplot2"]
+  },
+  {
+    "id": "geom-point",
+    "q": "ggplot2에서 산점도를 그리는 함수는 무엇인가?",
+    "a": "geom_point() 함수이다.",
+    "tags": ["ggplot2"]
+  },
+  {
+    "id": "geom-line",
+    "q": "ggplot2에서 선 그래프를 그리는 함수는 무엇인가?",
+    "a": "geom_line() 함수이다.",
+    "tags": ["ggplot2"]
+  },
+  {
+    "id": "facet-wrap",
+    "q": "ggplot2에서 데이터를 여러 패널로 나누어 시각화하는 함수는 무엇인가?",
+    "a": "facet_wrap() 함수이다.",
+    "tags": ["ggplot2"]
+  },
+  {
+    "id": "scale-log",
+    "q": "ggplot2에서 로그 스케일 축을 적용하는 함수는 무엇인가?",
+    "a": "scale_x_log10() 또는 scale_y_log10() 함수이다.",
+    "tags": ["ggplot2"]
+  }
+]
 };
 
 // -------------------- Storage --------------------
 const LS_KEY = "flashcards.deck.v1";
-const LS_STATE = "flashcards.state.v1";
 
 function nowMs() {
   return Date.now();
@@ -575,41 +465,16 @@ function saveDeck(deck: Deck) {
   localStorage.setItem(LS_KEY, JSON.stringify(deck));
 }
 
-type PersistedState = {
-  currentId?: string;
-  showAnswer?: boolean;
-  shuffle?: boolean;
-  onlyDue?: boolean;
-  search?: string;
-  activeTags?: string[];
-};
-
-function loadState(): PersistedState {
-  try {
-    const raw = localStorage.getItem(LS_STATE);
-    return raw ? (JSON.parse(raw) as PersistedState) : {};
-  } catch {
-    return {};
-  }
-}
-
-function saveState(state: PersistedState) {
-  localStorage.setItem(LS_STATE, JSON.stringify(state));
-}
-
-
 // -------------------- Component --------------------
 export default function FlashcardsWebApp() {
   const [deck, setDeck] = useState<Deck>(() => loadDeck());
 
-  const persisted = useMemo(() => loadState(), []);
-
-  const [showAnswer, setShowAnswer] = useState<boolean>(persisted.showAnswer ?? false);
+  const [showAnswer, setShowAnswer] = useState<boolean>(false);
   const shuffleMode = false; // Disabled shuffle mode - use shuffle button instead
   const onlyDue = false; // Disabled to prevent hydration errors
   const search = "";
   const activeTags = useMemo<string[]>(() => [], []);
-  const [currentId, setCurrentId] = useState<string | undefined>(persisted.currentId);
+  const [currentId, setCurrentId] = useState<string | undefined>(undefined);
 
   const cards = useMemo(() => deck.cards.map(normalizeCard), [deck.cards]);
 
@@ -662,18 +527,6 @@ export default function FlashcardsWebApp() {
   const current = ordered[currentIndex] ?? null;
 
   const filteredCount = ordered.length;
-
-  // Persist state
-  useEffect(() => {
-    saveState({
-      currentId,
-      showAnswer,
-      shuffle: shuffleMode,
-      onlyDue,
-      search,
-      activeTags,
-    });
-  }, [currentId, showAnswer, shuffleMode, onlyDue, search, activeTags]);
 
   // Persist deck
   useEffect(() => {
@@ -781,35 +634,15 @@ export default function FlashcardsWebApp() {
 
   return (
     <div className="min-h-screen w-full bg-background text-foreground flex flex-col">
-      {/* Header with counter and controls */}
+      {/* Header with counter */}
       <div className="p-4 flex items-center justify-between border-b">
         <div className="text-sm font-medium">
           {currentIndex >= 0 ? currentIndex + 1 : 0} / {filteredCount}
         </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={shuffleToRandom}
-            className="h-9 w-9 p-0"
-            title="Shuffle to random card"
-          >
-            <Shuffle className="h-4 w-4" />
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={resetToFirst}
-            className="h-9 w-9 p-0"
-            title="Reset to first card"
-          >
-            <RotateCcw className="h-4 w-4" />
-          </Button>
-        </div>
       </div>
 
       {/* Main card area - takes up all remaining space */}
-      <div className="flex-1 flex items-center justify-center p-4">
+      <div className="flex-1 flex flex-col items-center justify-center p-4 gap-6">
         {!current ? (
           <div className="text-center text-muted-foreground">
             No cards available
@@ -861,6 +694,28 @@ export default function FlashcardsWebApp() {
                 </CardContent>
               </Card>
             </button>
+
+            {/* Control buttons below card */}
+            <div className="mt-6 flex items-center justify-center gap-4">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={shuffleToRandom}
+                className="h-9 w-9 p-0"
+                title="Shuffle to random card"
+              >
+                <Shuffle className="h-4 w-4" />
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={resetToFirst}
+                className="h-9 w-9 p-0"
+                title="Reset to first card"
+              >
+                <RotateCcw className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
         )}
       </div>
