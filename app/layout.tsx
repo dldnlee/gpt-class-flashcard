@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FlashCards",
-  description: "Flashcard app",
+  title: "똥이 R 공부",
+  description: "DDONG DDONG",
 };
 
 export default function RootLayout({
@@ -23,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="kr">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
